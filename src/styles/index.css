@@ -1,0 +1,76 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+@import './globals.css';
+
+  /* Print styles for timetable */
+  @media print {
+    header,
+    nav,
+    .no-print,
+    button:not(.print-only),
+    .statistics-card,
+    .filter-card {
+      display: none !important;
+    }
+    
+    main {
+      padding: 0 !important;
+      max-width: 100% !important;
+    }
+
+    .card {
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    .card-header {
+      padding: 0 0 1rem 0 !important;
+    }
+
+    .card-content {
+      padding: 0 !important;
+    }
+
+    .table-container {
+      overflow: visible !important;
+    }
+
+    table {
+      width: 100% !important;
+      table-layout: fixed !important;
+      border-collapse: collapse !important;
+    }
+
+    th, td {
+      border: 1px solid #e2e8f0 !important;
+      padding: 4px !important;
+      font-size: 10px !important;
+    }
+
+    .bg-blue-50, .bg-purple-50, .bg-orange-100 {
+      print-color-adjust: exact !important;
+      -webkit-print-color-adjust: exact !important;
+    }
+
+    .signature-section {
+      margin-top: 50px !important;
+      display: grid !important;
+      grid-template-cols: 1fr 1fr !important;
+      gap: 40px !important;
+    }
+
+    .subjects-list {
+      margin-top: 30px !important;
+      break-inside: avoid !important;
+    }
+
+    .subject-card {
+      break-inside: avoid !important;
+    }
+    
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }

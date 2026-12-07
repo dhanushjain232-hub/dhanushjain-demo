@@ -1,0 +1,166 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Premium utility layer — glassmorphism, glow, 3D, motion
+───────────────────────────────────────────────────────────────────────────── */
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Dark glassmorphism */
+.glass-dark {
+  background: rgba(10, 12, 30, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Glow button */
+.btn-glow {
+  background: linear-gradient(135deg, #5b50f0, #7c3aed);
+  box-shadow: 0 0 24px rgba(91, 80, 240, 0.45), 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: box-shadow 0.25s, transform 0.15s;
+}
+.btn-glow:hover {
+  box-shadow: 0 0 36px rgba(91, 80, 240, 0.6), 0 6px 20px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+.btn-glow:active {
+  transform: translateY(0);
+}
+
+/* Subtle card hover lift */
+.card-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Premium input */
+.input-premium {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-premium:focus {
+  border-color: rgba(91, 80, 240, 0.5);
+  box-shadow: 0 0 0 3px rgba(91, 80, 240, 0.1);
+  outline: none;
+}
+
+/* Gradient text */
+.text-gradient {
+  background-image: linear-gradient(90deg, #5b50f0, #8b5cf6, #22d3ee);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow border on hover */
+.hover-glow:hover {
+  box-shadow: 0 0 0 2px rgba(91, 80, 240, 0.4);
+}
+
+/* Animated gradient shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(91,80,240,0.08) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 12px rgba(91,80,240,0.3); }
+  50% { box-shadow: 0 0 24px rgba(91,80,240,0.6); }
+}
+.pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* Section header style */
+.section-header {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f1117;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Premium badge */
+.badge-premium {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, rgba(91,80,240,0.12), rgba(139,92,246,0.12));
+  border: 1px solid rgba(91,80,240,0.2);
+  color: #818cf8;
+}
+
+/* Stat card */
+.stat-card {
+  background: #ffffff;
+  border: 1px solid #e4e7f0;
+  border-radius: 16px;
+  padding: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* Divider */
+.divider-gradient {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(91,80,240,0.2), transparent);
+}
+
+/* Page container */
+.page-container {
+  max-width: 1280px;
+}
+
+/* Subtle noise texture overlay */
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+  border-radius: inherit;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(91,80,240,0.2); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(91,80,240,0.4); }
